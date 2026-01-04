@@ -1,59 +1,213 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🎬 Cinemarks - 映画評価アプリ
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Filmarksを参考にした映画レビュー・評価アプリケーション（学習用プロジェクト）
 
-## About Laravel
+![Laravel](https://img.shields.io/badge/Laravel-12-red?logo=laravel)
+![PHP](https://img.shields.io/badge/PHP-8.5-blue?logo=php)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-blue?logo=mysql)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.0-06B6D4?logo=tailwindcss)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📋 機能
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### ✅ 実装済み機能（完成度95%）
 
-## Learning Laravel
+#### 🎥 映画管理
+- 映画の登録・編集・削除（管理者のみ）
+- 映画一覧表示
+- 映画詳細表示
+- 検索・絞り込み（制作年、制作国、ジャンル、タグ）
+- 注目の作品表示（レビュー評価上位10作品）
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+#### ⭐ レビュー機能
+- レビュー投稿（星5段階評価 + 本文）
+- レビュー編集・削除（投稿者本人・管理者のみ）
+- レビュー詳細表示
+- 評価分布の表示（横棒グラフ）
+- 1ユーザー1映画1レビュー制限
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+#### 💬 コメント・いいね機能
+- レビューへのコメント
+- レビューへのいいね
+- コメント・いいねの削除
 
-## Laravel Sponsors
+#### 🔐 権限管理
+- 管理者と一般ユーザーの権限分離
+- 投稿者本人のみ編集・削除可能
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 🚀 今後の実装予定
+- [ ] TMDb API統合（映画情報の自動取得）
+- [ ] ユーザープロフィールページ
+- [ ] ウォッチリスト機能
+- [ ] 通知機能
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## 🛠️ 技術スタック
 
-## Contributing
+| カテゴリ | 技術 |
+|---------|------|
+| **フレームワーク** | Laravel 12 |
+| **言語** | PHP 8.5 |
+| **データベース** | MySQL 8.0 |
+| **フロントエンド** | Blade + Tailwind CSS |
+| **認証** | Laravel Breeze |
+| **開発環境** | Docker + Laravel Sail |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## 🚀 セットアップ
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 📦 必要要件
+- Docker Desktop
+- Git
 
-## Security Vulnerabilities
+### ⚙️ インストール手順
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+#### 1. リポジトリをクローン
+```bash
+git clone https://github.com/your-username/cinemarks.git
+cd cinemarks
+```
 
-## License
+#### 2. 依存関係をインストール
+```bash
+docker run --rm \
+    -u "$(id -u):$(id -g)" \
+    -v "$(pwd):/var/www/html" \
+    -w /var/www/html \
+    laravelsail/php85-composer:latest \
+    composer install --ignore-platform-reqs
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+#### 3. .envファイルを作成
+```bash
+cp .env.example .env
+```
+
+#### 4. Sailを起動
+```bash
+./vendor/bin/sail up -d
+```
+
+#### 5. アプリケーションキーを生成
+```bash
+./vendor/bin/sail artisan key:generate
+```
+
+#### 6. データベースマイグレーション
+```bash
+./vendor/bin/sail artisan migrate
+```
+
+#### 7. ストレージリンクを作成
+```bash
+./vendor/bin/sail artisan storage:link
+```
+
+#### 8. 初期データを投入
+```bash
+./vendor/bin/sail artisan db:seed --class=CountrySeeder
+./vendor/bin/sail artisan db:seed --class=GenreSeeder
+./vendor/bin/sail artisan db:seed --class=TagSeeder
+./vendor/bin/sail artisan db:seed --class=CastSeeder
+```
+
+#### 9. 管理者アカウントを作成
+```bash
+./vendor/bin/sail artisan tinker
+```
+
+Tinkerで以下を実行：
+```php
+$user = new App\Models\User();
+$user->name = 'Admin';
+$user->email = 'admin@admin.com';
+$user->password = bcrypt('your-password');
+$user->email_verified_at = now();
+$user->save();
+exit
+```
+
+#### 10. ブラウザでアクセス
+```
+http://localhost
+```
+
+---
+
+## 👤 管理者アカウント
+
+デフォルトの管理者判定は `app/Models/User.php` の `isAdmin()` メソッドで定義されています。
+
+```php
+public function isAdmin(): bool
+{
+    return $this->email === 'admin@admin.com';
+}
+```
+
+管理者として認識されるには、上記のメールアドレスでユーザー登録する必要があります。
+
+---
+
+## 🗄️ データベース設計
+
+### 主要テーブル
+
+| テーブル名 | 説明 |
+|-----------|------|
+| `users` | ユーザー |
+| `movies` | 映画 |
+| `reviews` | レビュー |
+| `comments` | コメント |
+| `likes` | いいね |
+| `countries` | 制作国 |
+| `genres` | ジャンル |
+| `tags` | タグ |
+| `casts` | 出演者 |
+
+### 中間テーブル
+
+| テーブル名 | 説明 |
+|-----------|------|
+| `movie_genre` | 映画とジャンルの紐付け |
+| `movie_tag` | 映画とタグの紐付け |
+| `movie_cast` | 映画と出演者の紐付け |
+
+---
+
+## 📸 スクリーンショット
+
+> ※ここに実際のスクリーンショットを追加予定
+
+---
+
+## 🎓 学習目的
+
+このプロジェクトは以下の学習を目的として作成されました：
+
+- Laravel のMVCアーキテクチャの理解
+- CRUD操作の実装
+- リレーショナルデータベース設計
+- ユーザー認証と権限管理
+- Tailwind CSSを使用したモダンなUI構築
+
+---
+
+## 📝 ライセンス
+
+このプロジェクトは学習目的で作成されています。
+
+---
+
+## 👨‍💻 作者
+
+**Taichi**
+
+---
+
+## 🙏 謝辞
+
+このプロジェクトは [Filmarks](https://filmarks.com/) を参考にさせていただきました。
